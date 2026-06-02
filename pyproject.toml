@@ -1,0 +1,46 @@
+[project]
+name = "accounting-assistant"
+version = "0.1.0"
+description = "非IT系中小企業向け インボイスT番号チェック + 履歴管理 Streamlitアプリ"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    "streamlit>=1.28.0",
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "requests>=2.31.0",
+    "pydantic>=2.0.0",
+    "keyring>=24.0",
+    "defusedxml>=0.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.15.1",
+    "responses>=0.26.0",
+    "ruff>=0.1.0",
+]
+tools = [
+    "reportlab>=4.5.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["phases/phase_01_requirements/inputs", "blueprint"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=src --cov-report=term-missing"
